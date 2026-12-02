@@ -30,11 +30,11 @@ Keyword volumes are not verified yet (no keyword tool connected). Check them in 
 | 23 | accountants | best-ai-receipt-scanner-apps | best-for | ai receipt scanner app | done |
 | 24 | accountants | chase-unpaid-invoices-with-ai | how-to | ai invoice reminder email | done |
 | 25 | accountants | chatgpt-prompts-for-accountants | templates | chatgpt prompts for accountants | done |
-| 26 | teachers | best-ai-tools-for-teachers | pillar | best ai tools for teachers | todo |
-| 27 | teachers | magicschool-vs-brisk-vs-diffit | head-to-head | magicschool vs brisk | todo |
-| 28 | teachers | level-a-reading-passage-with-ai | how-to | ai reading level adjuster | todo |
-| 29 | teachers | best-ai-quiz-generators-for-teachers | best-for | ai quiz generator for teachers | todo |
-| 30 | teachers | faster-essay-feedback-with-ai | how-to | ai essay feedback for teachers | todo |
+| 26 | teachers | best-ai-tools-for-teachers | pillar | best ai tools for teachers | done |
+| 27 | teachers | magicschool-vs-brisk-vs-diffit | head-to-head | magicschool vs brisk | done |
+| 28 | teachers | level-a-reading-passage-with-ai | how-to | ai reading level adjuster | done |
+| 29 | teachers | best-ai-quiz-generators-for-teachers | best-for | ai quiz generator for teachers | done |
+| 30 | teachers | faster-essay-feedback-with-ai | how-to | ai essay feedback for teachers | done |
 
 ## Rules every post follows
 
