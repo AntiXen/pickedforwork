@@ -15,11 +15,11 @@ Keyword volumes are not verified yet (no keyword tool connected). Check them in 
 | 8 | coding | ai-app-builders-for-non-developers | best-for | ai app builder for non developers | done |
 | 9 | coding | free-ai-coding-assistants | free-picks | free ai coding assistant | done |
 | 10 | coding | fix-a-bug-with-ai-coding-assistant | how-to | fix bug with ai | done |
-| 11 | small-business | best-ai-tools-for-small-business | pillar | best ai tools for small business | todo |
-| 12 | small-business | ai-chatbot-for-small-business-website | best-for | ai chatbot for small business website | todo |
-| 13 | small-business | chatgpt-vs-claude-vs-gemini-for-small-business | head-to-head | chatgpt vs claude vs gemini for business | todo |
-| 14 | small-business | ai-social-media-posts-small-business | how-to | ai social media posts for small business | todo |
-| 15 | small-business | ai-prompts-for-small-business-owners | templates | ai prompts for small business | todo |
+| 11 | small-business | best-ai-tools-for-small-business | pillar | best ai tools for small business | done |
+| 12 | small-business | ai-chatbot-for-small-business-website | best-for | ai chatbot for small business website | done |
+| 13 | small-business | chatgpt-vs-claude-vs-gemini-for-small-business | head-to-head | chatgpt vs claude vs gemini for business | done |
+| 14 | small-business | ai-social-media-posts-small-business | how-to | ai social media posts for small business | done |
+| 15 | small-business | ai-prompts-for-small-business-owners | templates | ai prompts for small business | done |
 | 16 | realtors | best-ai-tools-for-real-estate-agents | pillar | best ai tools for real estate agents | todo |
 | 17 | realtors | write-mls-listing-with-chatgpt | how-to | chatgpt real estate listing description | todo |
 | 18 | realtors | best-ai-virtual-staging-tools | best-for | ai virtual staging | todo |
