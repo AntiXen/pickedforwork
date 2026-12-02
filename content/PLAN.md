@@ -25,11 +25,11 @@ Keyword volumes are not verified yet (no keyword tool connected). Check them in 
 | 18 | realtors | best-ai-virtual-staging-tools | best-for | ai virtual staging | done |
 | 19 | realtors | ai-real-estate-lead-follow-up | best-for | ai lead follow up real estate | done |
 | 20 | realtors | chatgpt-prompts-for-realtors | templates | chatgpt prompts for realtors | done |
-| 21 | accountants | best-ai-tools-for-accountants | pillar | best ai tools for accountants | todo |
-| 22 | accountants | quickbooks-vs-xero-vs-freshbooks-ai | head-to-head | quickbooks vs xero vs freshbooks | todo |
-| 23 | accountants | best-ai-receipt-scanner-apps | best-for | ai receipt scanner app | todo |
-| 24 | accountants | chase-unpaid-invoices-with-ai | how-to | ai invoice reminder email | todo |
-| 25 | accountants | chatgpt-prompts-for-accountants | templates | chatgpt prompts for accountants | todo |
+| 21 | accountants | best-ai-tools-for-accountants | pillar | best ai tools for accountants | done |
+| 22 | accountants | quickbooks-vs-xero-vs-freshbooks-ai | head-to-head | quickbooks vs xero vs freshbooks | done |
+| 23 | accountants | best-ai-receipt-scanner-apps | best-for | ai receipt scanner app | done |
+| 24 | accountants | chase-unpaid-invoices-with-ai | how-to | ai invoice reminder email | done |
+| 25 | accountants | chatgpt-prompts-for-accountants | templates | chatgpt prompts for accountants | done |
 | 26 | teachers | best-ai-tools-for-teachers | pillar | best ai tools for teachers | todo |
 | 27 | teachers | magicschool-vs-brisk-vs-diffit | head-to-head | magicschool vs brisk | todo |
 | 28 | teachers | level-a-reading-passage-with-ai | how-to | ai reading level adjuster | todo |
