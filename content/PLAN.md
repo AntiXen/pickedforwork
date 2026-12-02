@@ -10,11 +10,11 @@ Keyword volumes are not verified yet (no keyword tool connected). Check them in 
 | 3 | meetings | ai-note-taker-without-bot | best-for | ai note taker without bot | done |
 | 4 | meetings | free-ai-note-takers | free-picks | free ai note taker | done |
 | 5 | meetings | ai-meeting-assistant-for-sales-calls | best-for | ai meeting assistant for sales | done |
-| 6 | coding | best-ai-coding-assistants | pillar | best ai coding assistant | todo |
-| 7 | coding | cursor-vs-claude-code-vs-copilot | head-to-head | cursor vs claude code vs copilot | todo |
-| 8 | coding | ai-app-builders-for-non-developers | best-for | ai app builder for non developers | todo |
-| 9 | coding | free-ai-coding-assistants | free-picks | free ai coding assistant | todo |
-| 10 | coding | fix-a-bug-with-ai-coding-assistant | how-to | how to fix a bug with ai | todo |
+| 6 | coding | best-ai-coding-assistants | pillar | best ai coding assistant | done |
+| 7 | coding | claude-code-vs-copilot-vs-grok-build | head-to-head | claude code vs copilot vs cursor | done |
+| 8 | coding | ai-app-builders-for-non-developers | best-for | ai app builder for non developers | done |
+| 9 | coding | free-ai-coding-assistants | free-picks | free ai coding assistant | done |
+| 10 | coding | fix-a-bug-with-ai-coding-assistant | how-to | fix bug with ai | done |
 | 11 | small-business | best-ai-tools-for-small-business | pillar | best ai tools for small business | todo |
 | 12 | small-business | ai-chatbot-for-small-business-website | best-for | ai chatbot for small business website | todo |
 | 13 | small-business | chatgpt-vs-claude-vs-gemini-for-small-business | head-to-head | chatgpt vs claude vs gemini for business | todo |

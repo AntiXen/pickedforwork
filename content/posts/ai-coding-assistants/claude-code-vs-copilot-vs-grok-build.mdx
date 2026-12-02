@@ -1,0 +1,116 @@
+---
+title: "Claude Code vs GitHub Copilot vs Grok Build (formerly Cursor)"
+description: "Three popular AI coding tools compared on price, where they run and which kind of work each suits. Cursor is now Grok Build, and its pricing changed."
+format: head-to-head
+primaryKeyword: claude code vs copilot vs cursor
+publishedAt: "2026-12-02"
+pricesCheckedOn: "2026-12-02"
+coverAlt: "Three tool cards side by side representing a terminal, an editor plugin and an AI editor"
+imagePrompt: "Bold flat vector illustration with thick deep-indigo outlines and playful rounded shapes: three large rounded cards standing side by side like contestants, the left card shows a simple terminal window with a blinking cursor, the middle card shows a small puzzle-piece plugin attached to an editor, the right card shows a full editor window with a sparkle, a lime-green scale balancing above them, bright electric blue (#2F6BFF), lime green (#C6F432) and deep indigo (#1B1464) on an off-white background, no readable text, no logos, 16:9"
+finder:
+  task: "choose between Claude Code, Copilot and Cursor"
+  pick: "GitHub Copilot Pro"
+  why: "Cheapest paid plan and no need to switch editors"
+verdictIntro: "If you want one answer: GitHub Copilot Pro for everyday coding in your current editor. Claude Code if you want an agent doing multi-file work from the terminal."
+verdict:
+  - tool: GitHub Copilot
+    bestFor: Everyday suggestions inside VS Code, JetBrains and more
+    price: "Free; Pro $10/user/mo; Pro+ $39"
+    monthly: "Free · Pro $10 · Pro+ $39"
+    yearly: "Free · Pro $10 · Pro+ $39 (monthly prices listed)"
+    note: "Pro: unlimited completions and $15 of monthly AI credits."
+    url: https://github.com/features/copilot/plans
+    pick: true
+  - tool: Claude Code
+    bestFor: Agent tasks across a repo, from the terminal
+    price: "Claude Pro $20/mo; Max from $100"
+    monthly: "Pro $20 · Max from $100"
+    yearly: "Pro $17 (billed $200 a year)"
+    note: "Included in all paid Claude plans. Not on the free plan."
+    url: https://claude.com/pricing
+  - tool: Grok Build (formerly Cursor)
+    bestFor: A full AI-first editor
+    price: "Free; Plus $8; Premium $30/mo"
+    monthly: "Free · Plus $8 · Premium $30"
+    yearly: "Free · Plus $8 · Premium $30 (monthly prices listed)"
+    note: "Cursor Pro ($20) is now a legacy plan for existing customers only."
+    url: https://grok.com/pricing
+sources:
+  - label: "GitHub Copilot plans (checked 2 Dec 2026)"
+    url: https://github.com/features/copilot/plans
+  - label: "Claude pricing (checked 2 Dec 2026)"
+    url: https://claude.com/pricing
+  - label: "Grok pricing, where cursor.com/pricing now redirects (checked 2 Dec 2026)"
+    url: https://grok.com/pricing
+  - label: "Engadget: SpaceX has officially acquired Cursor"
+    url: https://www.engadget.com/2237655/spacex-officially-acquired-ai-coding-startup-cursor/
+faq:
+  - q: "Is Cursor the same as Grok Build?"
+    a: "Yes. Cursor was renamed Grok Build on 30 November 2026 after SpaceX bought the company. The editor carries on under the new name, and cursor.com/pricing now redirects to grok.com/pricing."
+  - q: "Can I keep my old Cursor Pro plan?"
+    a: "According to the Grok pricing page, existing Pro, Pro+ and Teams subscribers keep their legacy plans. New customers can't buy them, and switching to a new plan is described as one-way."
+  - q: "Can I use Claude Code and Copilot together?"
+    a: "Yes. They don't conflict. Many developers keep Copilot for inline suggestions in the editor and open Claude Code in a terminal for larger tasks."
+  - q: "Which is cheapest?"
+    a: "GitHub Copilot Pro at $10 a month is the cheapest paid plan of the three if you need unlimited completions. Grok Build Plus is $8, but its pricing page doesn't spell out coding limits clearly, so check before you rely on it for daily work."
+---
+
+These three names come up in almost every "which AI coding tool" thread. They are not really the same kind of product, and that difference matters more than which one writes slightly better code this month.
+
+Also note that one of them changed name last week. Cursor is now Grok Build, and its pricing page now lists Grok plans. Prices below were checked on each vendor's page on 2 December 2026.
+
+## The short version
+
+- **GitHub Copilot** adds AI to the editor you already use. Cheapest paid option at $10 a month.
+- **Claude Code** is an agent you run in the terminal. It plans and makes changes across many files. It comes with a paid Claude plan from $20 a month.
+- **Grok Build (formerly Cursor)** is a separate editor built around AI. New plans run from free to $200 a month; Premium at $30 is the one most coders would compare.
+
+## Where each one runs
+
+This is the biggest practical difference.
+
+**Copilot** is an extension. It works inside VS Code, Visual Studio, JetBrains IDEs, Xcode and others, plus GitHub itself. You don't change how you work; suggestions just appear as you type, and a chat panel sits on the side.
+
+**Claude Code** runs in your terminal, and also has IDE extensions and a desktop app. You describe a job in plain language. It reads your files, proposes edits and can run your tests. You review and accept the changes.
+
+**Grok Build** is a whole editor, forked from VS Code. You move your project into it. In return, the AI is built into every part of the editor, including multi-file edits and an agent mode.
+
+<Ad />
+
+## Price, plan by plan
+
+**Copilot.** Free gives 2,000 completions a month plus limited chat. Pro is $10 a month with unlimited completions and $15 of AI credits for chat and agents. Pro+ is $39 with $70 of credits. A new Max plan is $100. GitHub lists monthly prices only.
+
+**Claude Code.** You pay for a Claude plan, not for Claude Code alone. Pro is $20 a month, or $17 a month on yearly billing. Max starts at $100 for much higher limits. Usage is shared with normal Claude chat, so heavy coding and heavy chatting draw from the same limit.
+
+**Grok Build.** New customers choose a Grok plan: Free, Plus ($8), Premium ($30), Super ($100) or Ultra ($200). Old Cursor Pro, Pro+ and Teams plans keep working for people who already pay for them. If you are on Cursor Pro today, look at your billing page before you switch, because the change can't be reversed.
+
+## Which kind of work suits each
+
+Say you mostly write new functions and small fixes, one file at a time. Copilot's inline suggestions save typing all day, and the $10 plan covers it.
+
+Say you often need a change that touches ten files: rename a model, update the API, fix the tests. That is where an agent helps. Claude Code is built for this, and Grok Build's agent mode does it inside the editor.
+
+Say you want one tool that does both and you don't mind switching editors. Grok Build is the closest to that.
+
+<Ad />
+
+## Things to check before you commit
+
+**Where your code goes.** All three send code to cloud AI models. If you work on client code, check your contract and the vendor's business plan. Copilot Business, Claude Team and Grok's business plans offer stronger admin and data controls than the personal plans.
+
+**How limits work.** Copilot meters chat and agent use with monthly credits. Claude shares one usage limit across chat and Claude Code, which resets every few hours. Grok Build plans set request limits per tier. Heavy agent use burns through any of them faster than inline suggestions do.
+
+**What happens when you hit the limit.** With Copilot you can buy more credits or wait for the month to reset. With Claude you wait for the window to reset or move up to Max. Read the plan page for the exact rules, as they change often.
+
+**Switching cost.** Copilot and Claude Code leave your editor setup alone, so trying them is low risk. Grok Build means moving to a new editor, although it imports VS Code settings and extensions.
+
+## Our pick
+
+**Pick GitHub Copilot Pro** if you want the cheapest reliable upgrade and like your current editor.
+
+**Pick Claude Code** if you are comfortable in a terminal and want an agent for bigger, multi-file jobs. (Disclosure: it is made by Anthropic, whose Claude model we use for research.)
+
+**Pick Grok Build** if you want an all-in-one AI editor and its Premium price works for you.
+
+For the wider field, including Devin Desktop (formerly Windsurf) and Google Antigravity, see our [best AI coding assistants guide](/ai-coding-assistants/best-ai-coding-assistants/).

@@ -1,0 +1,134 @@
+---
+title: "How to fix a bug with an AI coding assistant (step by step)"
+description: "A practical 6-step way to use Copilot, Claude Code or any AI assistant to find and fix a bug, with prompts you can copy and the mistakes to avoid."
+format: how-to
+primaryKeyword: fix bug with ai
+publishedAt: "2026-12-02"
+pricesCheckedOn: "2026-12-02"
+coverAlt: "A magnifying glass over code finding a small bug"
+imagePrompt: "Bold flat vector illustration with thick deep-indigo outlines and playful rounded shapes: a big magnifying glass held over an editor window with abstract code lines, a small cute bug character caught in the lens, a friendly AI chat bubble with a wrench icon beside it, a lime-green checkmark badge in the corner, bright electric blue (#2F6BFF), lime green (#C6F432) and deep indigo (#1B1464) on an off-white background, no readable text, no logos, 16:9"
+finder:
+  task: "fix a bug with AI"
+  pick: "GitHub Copilot Pro"
+  why: "Chat in your editor for $10 a month; the steps work with any tool"
+verdictIntro: "The method below works with any assistant. If you don't have one yet, these are the sensible choices for debugging."
+verdict:
+  - tool: GitHub Copilot
+    bestFor: Debugging chat inside your editor
+    price: "Free; Pro $10/user/mo"
+    monthly: "Free · Pro $10"
+    yearly: "Free · Pro $10 (monthly price listed)"
+    note: "Free plan includes limited chat."
+    url: https://github.com/features/copilot/plans
+    pick: true
+  - tool: Claude Code
+    bestFor: Bugs that span several files; can run your tests
+    price: "Claude Pro $20/mo"
+    monthly: "Pro $20"
+    yearly: "Pro $17 (billed $200 a year)"
+    note: "Not on the free Claude plan."
+    url: https://claude.com/pricing
+  - tool: Google Antigravity
+    bestFor: Free agent debugging
+    price: "Free for individuals"
+    monthly: "Free"
+    yearly: "Free"
+    note: "Weekly quota."
+    url: https://antigravity.google/pricing
+sources:
+  - label: "GitHub Copilot plans (checked 2 Dec 2026)"
+    url: https://github.com/features/copilot/plans
+  - label: "Claude pricing (checked 2 Dec 2026)"
+    url: https://claude.com/pricing
+  - label: "Google Antigravity pricing (checked 2 Dec 2026)"
+    url: https://antigravity.google/pricing
+faq:
+  - q: "Can AI fix any bug?"
+    a: "No. AI assistants are good at common errors, typos, wrong types and logic slips they can see in the code you share. They struggle with bugs that depend on data, timing or systems they can't see. You still need to understand and test the fix."
+  - q: "Is it safe to paste my code into an AI tool?"
+    a: "Check your company's policy first. Never paste passwords, API keys or customer data. Business plans of most tools offer stronger data controls."
+  - q: "Why does the AI keep suggesting fixes that don't work?"
+    a: "Usually because it lacks context: the full error, the input that triggers it, or the related code. Give it more, and ask it to explain the cause before suggesting a fix."
+---
+
+AI assistants are now good at helping you debug, but only if you give them the right information. Paste a vague "it doesn't work" and you'll get a vague guess back. Follow a simple routine and you'll usually find the cause much faster.
+
+These six steps work with GitHub Copilot Chat, Claude Code, Grok Build (formerly Cursor), Antigravity or a plain chatbot.
+
+<Callout title="Before you start">
+Never paste passwords, API keys or customer data into an AI tool. Replace them with placeholders like API_KEY_HERE.
+</Callout>
+
+## Step 1: Reproduce the bug
+
+Before you ask the AI anything, make the bug happen on purpose. Write down the exact steps, the input and what you expected to happen.
+
+If you can't reproduce it, the AI can't either. It will only guess.
+
+## Step 2: Collect the full error
+
+Copy the full error message and stack trace, not just the last line. Include what you see in the console, the terminal or the logs.
+
+Say your app crashes when a user submits an empty form. You want the full message, the file and line number, and the input you used.
+
+## Step 3: Give the AI context, then ask for the cause first
+
+Share the error, the relevant code and the steps to reproduce. Then ask for an explanation before asking for a fix.
+
+<Prompt title="Copy this prompt">
+Here is a bug I can reproduce. Steps: [steps]. Expected: [expected]. Actual: [what happens]. Full error: [paste error]. Relevant code: [paste code]. Explain the most likely cause first, and tell me what else you need to see. Don't write a fix yet.
+</Prompt>
+
+Asking for the cause first stops the AI from jumping to a patch that hides the symptom.
+
+<Ad />
+
+## Step 4: Ask for the smallest fix
+
+Once the cause makes sense to you, ask for the smallest change that fixes it, and why it works.
+
+<Prompt title="Copy this prompt">
+That cause makes sense. Suggest the smallest change that fixes it, explain why it works, and list anything else in the codebase that could be affected.
+</Prompt>
+
+Agent tools like Claude Code can open the files and make the change for you. Review the diff before you accept it.
+
+## Step 5: Write a test that would have caught it
+
+Ask the AI to write a test that fails without the fix and passes with it. This proves the fix works and stops the bug coming back.
+
+<Prompt title="Copy this prompt">
+Write a test that reproduces this bug. It should fail on the old code and pass with the fix.
+</Prompt>
+
+## Step 6: Run everything and read the change
+
+Run the new test and your full test suite. Read the final change line by line. If you don't understand a line, ask the AI to explain it.
+
+<Ad />
+
+## Common mistakes
+
+**Pasting only one line of the error.** The stack trace often points straight to the cause.
+
+**Accepting the first fix.** If the AI didn't explain the cause, you can't tell if it fixed the real problem.
+
+**Letting the AI change many files at once.** Big changes hide new bugs. Keep each fix small.
+
+**Skipping the test.** Without one, the same bug often returns months later.
+
+## A quick example
+
+Say a signup form crashes when the email field is empty. You reproduce it, copy the full stack trace and share the form handler with your assistant. You ask for the cause first.
+
+The AI points out that the code calls a lowercase function on the email before checking that it exists. That matches what you see, so you ask for the smallest fix. It suggests checking for an empty value first and returning a clear error message. You ask for a test that submits an empty form. The test fails on the old code and passes on the new code. You run the full suite, read the three changed lines and commit.
+
+The whole loop took a few prompts, and you understand the fix, which matters more than the speed.
+
+## When to stop asking the AI
+
+If you've gone back and forth five or six times without progress, stop. Step away, add logging around the problem area and reproduce the bug again. Fresh evidence, such as the actual value of a variable at the moment of the crash, usually helps the AI more than another rephrased question. Sometimes it is faster to start a new chat with a clean summary of what you know so far.
+
+## Which tool to use
+
+Any assistant works with this method. **GitHub Copilot** is the cheapest paid option at $10 a month and lives in your editor. **Claude Code** is useful when the bug spans several files, because it can read the project and run your tests. For a full comparison, see our [best AI coding assistants guide](/ai-coding-assistants/best-ai-coding-assistants/).
