@@ -1,88 +1,112 @@
 import Link from "next/link";
-import { Header, Footer, PostCard, HubChip, JsonLd } from "@/components/ui";
+import { ArrowRight, BadgeCheck, CalendarCheck, Scale, RefreshCw } from "lucide-react";
+import { Header, Footer, PostCard, HubChip, HubBlock, JsonLd } from "@/components/ui";
 import { Cover } from "@/components/Cover";
+import { ToolFinder, type FinderJob } from "@/components/ToolFinder";
 import { getAllPosts, getPostsByHub, postUrl, formatDate } from "@/lib/content";
 import { hubs, site, formats } from "@/site.config";
 
 export default function Home() {
   const posts = getAllPosts();
   const lead = posts.find((p) => p.featured) ?? posts[0];
-  const side = posts.filter((p) => p !== lead).slice(0, 4);
-  const latest = posts.filter((p) => p !== lead && !side.includes(p)).slice(0, 9);
+  const rest = posts.filter((p) => p !== lead);
+  const latest = rest.slice(0, rest.length >= 3 ? Math.min(6, rest.length - (rest.length % 3)) : rest.length);
+  const lastChecked = posts.map((p) => p.pricesCheckedOn ?? p.publishedAt).sort().at(-1);
+  const pick = lead?.verdict?.find((v) => v.pick);
+  const leadHub = hubs.find((h) => h.slug === lead?.hub);
+
+  const jobs: FinderJob[] = hubs
+    .map((h) => ({
+      hub: h.slug,
+      job: h.job,
+      accent: h.accent,
+      ink: h.ink,
+      tasks: getPostsByHub(h.slug)
+        .filter((p) => p.finder)
+        .map((p) => ({ ...p.finder!, href: postUrl(p) })),
+    }))
+    .filter((j) => j.tasks.length > 0);
 
   return (
     <>
       <Header />
       <main id="main">
-        <section className="masthead">
-          <div className="wrap">
-            <span className="eyebrow">AI tools, one job at a time</span>
-            <h1>Which AI tool should someone in your job use for this task?</h1>
-            <p>
-              {site.name} compares AI tools for realtors, accountants, teachers, developers, small business owners and
-              meeting-heavy teams. Each guide ends with a clear pick for a named kind of reader.
-            </p>
-            <ul className="promise">
-              <li>Every price dated and sourced</li>
-              <li>A verdict at the top of every guide</li>
-              <li>No paid placements in verdicts</li>
-            </ul>
+        <section className="hero" id="tools">
+          <div className="wrap hero-grid">
+            <div>
+              <span className="eyebrow eyebrow-pill">
+                <BadgeCheck size={14} aria-hidden="true" /> Prices checked {formatDate(lastChecked)}
+              </span>
+              <h1>
+                Tell us your job.
+                <br />
+                <span className="hl">We'll tell you the tool.</span>
+              </h1>
+              <p className="hero-sub">
+                Dated, sourced comparisons of AI tools for realtors, accountants, teachers, developers, small businesses and
+                teams that live on calls. Every guide ends with one clear pick.
+              </p>
+              <ToolFinder jobs={jobs} />
+            </div>
+
+            {lead && (
+              <Link href={postUrl(lead)} className="hero-feature" aria-label={lead.title}>
+                <Cover post={lead} priority sizes="(max-width: 900px) 100vw, 460px" />
+                <div className="hero-feature-body">
+                  <div className="meta">
+                    <span className="format">{formats[lead.format]}</span>
+                  </div>
+                  <h2>{lead.title}</h2>
+                  {pick && leadHub && (
+                    <div className="mini-pick" style={{ ["--block" as string]: leadHub.accent, ["--block-ink" as string]: leadHub.ink }}>
+                      <span>Our pick</span>
+                      <strong>{pick.tool}</strong>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </div>
+                  )}
+                </div>
+              </Link>
+            )}
           </div>
         </section>
 
-        {lead && (
-          <section className="wrap front" aria-label="Featured">
-            <article className="lead-story">
-              <Link href={postUrl(lead)}>
-                <Cover post={lead} priority sizes="(max-width: 900px) 100vw, 680px" />
-                <div className="meta" style={{ marginTop: 16 }}>
-                  <span className="eyebrow">{formats[lead.format]}</span>
-                </div>
-                <h2>{lead.title}</h2>
-                <p>{lead.description}</p>
-              </Link>
-              <div className="meta">
-                <HubChip hub={lead.hub} />
-                <span>Updated {formatDate(lead.updatedAt ?? lead.publishedAt)}</span>
-                <span>{lead.readingMinutes} min read</span>
-              </div>
-            </article>
-            <div className="side-list">
-              <h2>Just checked</h2>
-              <ol>
-                {side.map((p) => (
-                  <li key={p.slug}>
-                    <HubChip hub={p.hub} />
-                    <Link href={postUrl(p)} className="side-title">{p.title}</Link>
-                    <div className="meta" style={{ marginTop: 6 }}>
-                      <span>{formats[p.format]}</span>
-                      <span>{formatDate(p.updatedAt ?? p.publishedAt)}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+        <section className="trust">
+          <div className="wrap trust-row">
+            <div>
+              <CalendarCheck size={20} aria-hidden="true" />
+              <span>
+                <strong>Every price dated</strong> and linked to the vendor's own page
+              </span>
             </div>
-          </section>
-        )}
-
-        <section className="wrap hub-index" aria-labelledby="by-job">
-          <div className="section-head">
-            <h2 id="by-job">Find tools by job</h2>
+            <div>
+              <Scale size={20} aria-hidden="true" />
+              <span>
+                <strong>One verdict per guide</strong> for a named kind of reader
+              </span>
+            </div>
+            <div>
+              <RefreshCw size={20} aria-hidden="true" />
+              <span>
+                <strong>Re-checked regularly</strong> because plans change every few months
+              </span>
+            </div>
           </div>
-          <div className="hub-grid">
+        </section>
+
+        <section className="wrap section" aria-labelledby="by-job">
+          <div className="section-head">
+            <h2 id="by-job">Browse by job</h2>
+            <span className="section-note">{posts.length} guides so far, more every week</span>
+          </div>
+          <div className="hub-blocks">
             {hubs.map((h, i) => (
-              <Link key={h.slug} href={`/${h.slug}/`} className="hub-tile" style={{ ["--chip" as string]: h.accent }}>
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{h.name}</h3>
-                <p>{h.audience}</p>
-                <span className="count">{getPostsByHub(h.slug).length} guides →</span>
-              </Link>
+              <HubBlock key={h.slug} slug={h.slug} count={getPostsByHub(h.slug).length} index={i} />
             ))}
           </div>
         </section>
 
         {latest.length > 0 && (
-          <section className="wrap latest" aria-labelledby="latest">
+          <section className="wrap section" aria-labelledby="latest">
             <div className="section-head">
               <h2 id="latest">Latest guides</h2>
             </div>
@@ -94,30 +118,33 @@ export default function Home() {
           </section>
         )}
 
-        <section className="how" aria-labelledby="how">
-          <div className="wrap">
-            <div className="section-head">
+        <section className="wrap section" aria-labelledby="how">
+          <div className="method">
+            <div className="method-intro">
               <h2 id="how">How every guide is made</h2>
-              <Link href="/how-we-pick/">Our full method</Link>
+              <p>No sponsored rankings, no 50-tool lists. Four steps, every time.</p>
+              <Link href="/how-we-pick/" className="btn btn-dark">
+                Read our method <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-            <div className="how-grid">
-              <div>
-                <h3>Start from a real task</h3>
-                <p>We pick one job, like writing an MLS listing or chasing an unpaid invoice, before we pick any tools.</p>
-              </div>
-              <div>
-                <h3>Check the vendor, not a roundup</h3>
-                <p>Prices, limits and plan names come from each vendor's own pricing page, with the date we checked.</p>
-              </div>
-              <div>
-                <h3>Say who should buy what</h3>
-                <p>Every guide ends with a pick for a named reader, not a list of 20 tools with no conclusion.</p>
-              </div>
-              <div>
-                <h3>Come back and re-check</h3>
-                <p>Tools change their plans every few months. We re-check guides and update the date when we do.</p>
-              </div>
-            </div>
+            <ol className="method-steps">
+              <li style={{ ["--block" as string]: "#FFD23F", ["--block-ink" as string]: "#2B2100" }}>
+                <strong>Start from a real task</strong>
+                <span>One job, like writing a listing or chasing an invoice, before any tools.</span>
+              </li>
+              <li style={{ ["--block" as string]: "#2F6BFF", ["--block-ink" as string]: "#FFFFFF" }}>
+                <strong>Check the vendor</strong>
+                <span>Prices and limits come from each vendor's own pricing page, with the date.</span>
+              </li>
+              <li style={{ ["--block" as string]: "#FF8FB1", ["--block-ink" as string]: "#3A0A1C" }}>
+                <strong>Pick for a named reader</strong>
+                <span>"If you're a solo agent, choose this." Never a list without a conclusion.</span>
+              </li>
+              <li style={{ ["--block" as string]: "#C6F432", ["--block-ink" as string]: "#1B1464" }}>
+                <strong>Re-check and re-date</strong>
+                <span>When a plan changes, the guide and its date change too.</span>
+              </li>
+            </ol>
           </div>
         </section>
       </main>
@@ -129,7 +156,7 @@ export default function Home() {
           name: site.name,
           url: site.url,
           description: site.description,
-          publisher: { "@type": "Organization", name: site.name, url: site.url },
+          publisher: { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/logo.png` },
         }}
       />
     </>

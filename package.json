@@ -11,10 +11,12 @@
     "prebuild": "node scripts/check-posts.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/public-sans": "^5.3.0",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
+    "lucide-react": "^1.86.0",
     "next": "^16.4.6",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Header, Footer, HubChip, JsonLd } from "@/components/ui";
+import { Header, Footer, PostCard, JsonLd } from "@/components/ui";
 import { Cover } from "@/components/Cover";
+import { HubIcon } from "@/components/HubIcon";
 import { getPostsByHub, postUrl, formatDate } from "@/lib/content";
 import { hubs, hubBySlug, formats, site } from "@/site.config";
 
@@ -28,43 +29,62 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   const { hub } = await params;
   const h = hubBySlug(hub);
   if (!h) notFound();
-  const posts = getPostsByHub(h.slug).sort((a, b) =>
-    a.format === "pillar" ? -1 : b.format === "pillar" ? 1 : a.publishedAt < b.publishedAt ? 1 : -1,
-  );
+  const posts = getPostsByHub(h.slug);
+  const pillar = posts.find((p) => p.format === "pillar");
+  const rest = posts.filter((p) => p !== pillar);
+  const pick = pillar?.verdict?.find((v) => v.pick);
 
   return (
     <>
       <Header activeHub={h.slug} />
-      <main id="main" style={{ ["--chip" as string]: h.accent }}>
-        <section className="wrap hub-hero">
-          <p className="crumbs" style={{ paddingTop: 0 }}>
-            <Link href="/">Home</Link> / {h.short}
-          </p>
-          <h1>{h.name}</h1>
-          <p>{h.intro}</p>
+      <main id="main">
+        <section className="hub-hero" style={{ ["--block" as string]: h.accent, ["--block-ink" as string]: h.ink }}>
+          <div className="wrap hub-hero-grid">
+            <div>
+              <p className="crumbs">
+                <Link href="/">Home</Link> / {h.short}
+              </p>
+              <span className="hub-hero-icon">
+                <HubIcon name={h.icon} size={30} />
+              </span>
+              <h1>{h.name}</h1>
+              <p className="hub-hero-intro">{h.intro}</p>
+            </div>
+            {pillar && (
+              <Link href={postUrl(pillar)} className="hub-hero-card">
+                <span className="eyebrow">Start here</span>
+                <strong>{pillar.title}</strong>
+                {pick && (
+                  <span className="hub-hero-pick">
+                    Our pick: <b>{pick.tool}</b>
+                  </span>
+                )}
+                <span className="meta meta-quiet">
+                  Prices checked {formatDate(pillar.pricesCheckedOn ?? pillar.publishedAt)} · {pillar.readingMinutes} min read
+                </span>
+              </Link>
+            )}
+          </div>
         </section>
-        <section className="wrap hub-body" aria-label={`${h.name} guides`}>
+
+        <section className="wrap section" aria-label={`${h.name} guides`}>
           {posts.length === 0 ? (
-            <p>Guides for this topic are being checked now.</p>
+            <div className="empty">
+              <h2>Guides for {h.short.toLowerCase()} are on the way</h2>
+              <p>We're checking prices and plans now. Meanwhile, browse another job from the menu above.</p>
+            </div>
           ) : (
-            <ul className="row-list">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link href={postUrl(p)}>
-                    <Cover post={p} sizes="200px" />
-                    <div>
-                      <span className="eyebrow">{formats[p.format]}</span>
-                      <h2>{p.title}</h2>
-                      <p>{p.description}</p>
-                      <div className="meta">
-                        <span>Updated {formatDate(p.updatedAt ?? p.publishedAt)}</span>
-                        <span>{p.readingMinutes} min read</span>
-                      </div>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <>
+              <div className="section-head">
+                <h2>All {h.short.toLowerCase()} guides</h2>
+                <span className="section-note">{posts.length} guides</span>
+              </div>
+              <div className="card-grid">
+                {(pillar ? [pillar, ...rest] : rest).map((p) => (
+                  <PostCard key={p.slug} post={p} />
+                ))}
+              </div>
+            </>
           )}
         </section>
       </main>

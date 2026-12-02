@@ -38,7 +38,10 @@ export type Hub = {
   short: string;
   audience: string;
   intro: string;
-  accent: string; // CSS colour, used for chips, cover art and hub banners
+  accent: string; // block colour for cards, covers and hub banners
+  ink: string; // text colour that reads on the accent block
+  icon: "briefcase" | "code" | "video" | "house" | "calculator" | "graduation-cap";
+  job: string; // how the tool finder names this reader: "I'm a ___"
 };
 
 export const hubs: Hub[] = [
@@ -49,7 +52,10 @@ export const hubs: Hub[] = [
     audience: "Owners and solo operators running sales, support and admin themselves.",
     intro:
       "Tools that take repeat work off a small team: answering customers, writing offers, chasing follow-ups and keeping the books tidy. Each pick says what it costs at your size, not at enterprise scale.",
-    accent: "#B4572E",
+    accent: "#FF8A3D",
+    ink: "#2B1300",
+    icon: "briefcase",
+    job: "small business owner",
   },
   {
     slug: "ai-coding-assistants",
@@ -58,7 +64,10 @@ export const hubs: Hub[] = [
     audience: "Developers, indie hackers and people building their first app.",
     intro:
       "Editors, agents and app builders compared on the jobs people actually give them: fixing a bug, adding a feature to an existing codebase, or turning a prompt into a working app.",
-    accent: "#2F5D8A",
+    accent: "#2F6BFF",
+    ink: "#FFFFFF",
+    icon: "code",
+    job: "developer",
   },
   {
     slug: "ai-meeting-assistants",
@@ -67,7 +76,10 @@ export const hubs: Hub[] = [
     audience: "Remote teams, founders and sales reps who live on calls.",
     intro:
       "Note-takers compared on what matters after the call: how accurate the transcript is, whether a bot joins, how many free minutes you really get, and where the notes end up.",
-    accent: "#5B4A8B",
+    accent: "#FFD23F",
+    ink: "#2B2100",
+    icon: "video",
+    job: "remote or sales team member",
   },
   {
     slug: "ai-tools-for-realtors",
@@ -76,7 +88,10 @@ export const hubs: Hub[] = [
     audience: "Solo agents and small brokerages.",
     intro:
       "Listing copy, lead follow-up, virtual staging and CRM help, judged on whether they save an agent time this week without breaking MLS or fair-housing rules.",
-    accent: "#0E5941",
+    accent: "#3CCFB4",
+    ink: "#04302A",
+    icon: "house",
+    job: "realtor",
   },
   {
     slug: "ai-tools-for-accountants",
@@ -85,7 +100,10 @@ export const hubs: Hub[] = [
     audience: "Bookkeepers, solo accountants and small firms.",
     intro:
       "Receipt capture, categorisation, invoice chasing and client communication. We compare tools and workflows only; nothing here is tax or financial advice.",
-    accent: "#8A6A1E",
+    accent: "#C6F432",
+    ink: "#1B1464",
+    icon: "calculator",
+    job: "accountant or bookkeeper",
   },
   {
     slug: "ai-tools-for-teachers",
@@ -94,7 +112,10 @@ export const hubs: Hub[] = [
     audience: "K-12 and college teachers.",
     intro:
       "Lesson planning, levelled reading, quiz building and feedback, compared on free limits, classroom privacy and how well they fit into Google Classroom or your LMS.",
-    accent: "#3F6E6A",
+    accent: "#FF8FB1",
+    ink: "#3A0A1C",
+    icon: "graduation-cap",
+    job: "teacher",
   },
 ];
 

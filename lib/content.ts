@@ -10,7 +10,9 @@ const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 export type VerdictRow = {
   tool: string;
   bestFor: string;
-  price: string;
+  price: string; // shown when the post has no monthly/yearly data
+  monthly?: string; // e.g. "$20/user"
+  yearly?: string; // e.g. "$16/user" (per month, billed yearly)
   note?: string;
   url?: string;
   pick?: boolean;
@@ -18,6 +20,7 @@ export type VerdictRow = {
 
 export type Source = { label: string; url: string };
 export type Faq = { q: string; a: string };
+export type Finder = { task: string; pick: string; why: string };
 
 export type PostMeta = {
   slug: string;
@@ -38,6 +41,7 @@ export type PostMeta = {
   verdict?: VerdictRow[];
   sources?: Source[];
   faq?: Faq[];
+  finder?: Finder;
   readingMinutes: number;
   headings: { id: string; text: string }[];
 };
