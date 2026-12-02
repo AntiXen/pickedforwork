@@ -20,11 +20,11 @@ Keyword volumes are not verified yet (no keyword tool connected). Check them in 
 | 13 | small-business | chatgpt-vs-claude-vs-gemini-for-small-business | head-to-head | chatgpt vs claude vs gemini for business | done |
 | 14 | small-business | ai-social-media-posts-small-business | how-to | ai social media posts for small business | done |
 | 15 | small-business | ai-prompts-for-small-business-owners | templates | ai prompts for small business | done |
-| 16 | realtors | best-ai-tools-for-real-estate-agents | pillar | best ai tools for real estate agents | todo |
-| 17 | realtors | write-mls-listing-with-chatgpt | how-to | chatgpt real estate listing description | todo |
-| 18 | realtors | best-ai-virtual-staging-tools | best-for | ai virtual staging | todo |
-| 19 | realtors | ai-real-estate-lead-follow-up | best-for | ai lead follow up real estate | todo |
-| 20 | realtors | chatgpt-prompts-for-realtors | templates | chatgpt prompts for realtors | todo |
+| 16 | realtors | best-ai-tools-for-real-estate-agents | pillar | best ai tools for real estate agents | done |
+| 17 | realtors | write-mls-listing-with-chatgpt | how-to | chatgpt real estate listing description | done |
+| 18 | realtors | best-ai-virtual-staging-tools | best-for | ai virtual staging | done |
+| 19 | realtors | ai-real-estate-lead-follow-up | best-for | ai lead follow up real estate | done |
+| 20 | realtors | chatgpt-prompts-for-realtors | templates | chatgpt prompts for realtors | done |
 | 21 | accountants | best-ai-tools-for-accountants | pillar | best ai tools for accountants | todo |
 | 22 | accountants | quickbooks-vs-xero-vs-freshbooks-ai | head-to-head | quickbooks vs xero vs freshbooks | todo |
 | 23 | accountants | best-ai-receipt-scanner-apps | best-for | ai receipt scanner app | todo |
